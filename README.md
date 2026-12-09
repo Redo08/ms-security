@@ -72,7 +72,8 @@ server.port=8080
 # spring.data.mongodb.uri=mongodb://localhost:27017/ms_security
 
 # Configuración JWT
-jwt.secret=TU_CLAVE_SECRETA_SEGURA
+# Define la variable de entorno JWT_SECRET con una clave aleatoria de mínimo 64 caracteres
+jwt.secret=${JWT_SECRET}
 jwt.expiration=3600000
 
 # Configuración de Correo (SMTP para 2FA y notificaciones)

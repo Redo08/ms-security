@@ -23,6 +23,8 @@ services:
       # Usuario administrador de MongoDB
       SPRING_DATA_MONGODB_URI: ${MONGO_URI}
       SPRING_DATA_MONGODB_DATABASE: ${MONGO_DATABASE}
+      # Clave para firmar los JWT (mínimo 64 caracteres)
+      JWT_SECRET: ${JWT_SECRET}
 
     #No necesitara network ni servicio de mongo ya que mongo esta en la nube, tampoco volumes porque mongo no esta en local
 

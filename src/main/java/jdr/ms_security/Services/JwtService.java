@@ -3,6 +3,8 @@ package jdr.ms_security.Services;
 
 import jdr.ms_security.Models.User;
 import io.jsonwebtoken.Claims;
+import jakarta.annotation.PostConstruct;
+import java.nio.charset.StandardCharsets;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -21,7 +23,15 @@ public class JwtService {
 
     @Value("${jwt.expiration}")
     private Long expiration; // Tiempo de expiración del token en milisegundos. 3'600.000 Es 1 hora
-    private Key secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS512); // Para cifrar token
+    private Key secretKey; // Para cifrar token. Se construye a partir de jwt.secret
+
+    // Se ejecuta después de inyectar los @Value. HS512 exige una clave de mínimo 64 bytes,
+    // si es más corta la aplicación no arranca
+    @PostConstruct
+    void initSecretKey() {
+        secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        SignatureAlgorithm.HS512.assertValidSigningKey(secretKey);
+    }
 
     public String generateToken(User theUser) {
         Date now = new Date();
@@ -38,7 +48,7 @@ public class JwtService {
                 .setSubject(theUser.getName()) // Nombre del token, no es importante realmente, importante es el id.
                 .setIssuedAt(now)
                 .setExpiration(expiryDate)
-                .signWith(secretKey)
+                .signWith(secretKey, SignatureAlgorithm.HS512)
                 .compact();
     }
     public boolean validateToken(String token) {
