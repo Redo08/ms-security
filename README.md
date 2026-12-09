@@ -52,10 +52,10 @@ ms-security/
 
 ## 🚀 Requisitos Previos
 
-* **Java JDK 17** (o superior, según lo especificado en `pom.xml`)
+* **Java JDK 17** 
 * **Maven 3.8+** (o utilizar el wrapper `./mvnw` incluido)
 * **Docker y Docker Compose** (opcional, para despliegue en contenedores)
-* Base de datos configurada en `application.properties` (MongoDB / SQL según driver en `pom.xml`)
+* Base de datos configurada en `application.properties` (MongoDB)
 * Credenciales de **Firebase** (archivo JSON de cuenta de servicio) y servidor **SMTP** para envío de correos 2FA.
 
 ---
